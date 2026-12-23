@@ -18,7 +18,7 @@ To confirm that your request was processed you can refer to the Query Subjects p
 
 If a request for processing has not been submitted or is not yet complete, the responses below will be empty.
 
-Downloaded files from CPD Processing will be in CSV format in a ZIP folder containing a GZipped CSV file.  The GZipped folders can be unzipped using Windows File Explorer or any Unzipping utility.
+Downloaded files from CPD Processing will be in CSV format in a ZIP folder containing a GZipped CSV file.  The GZipped folders can be unzipped using Windows File Explorer or any Unzipping utility. Internal datasets and internal columns are excluded from the downloaded files.
 
 ## Query DataSet Files
 
@@ -41,6 +41,8 @@ All body parameters are optional.
 This response is paginated. See [Pagination](pagination.md) for a description of pagination related fields returned.
 The items are ordered by Id and the sort order is ascending.
 A single dataset may have multiple files if the size of data is greater than 500 MB. The file name will have '_0', '_1', etc. appended.
+
+**NOTE: Internal datasets and internal columns are excluded.** Datasets marked as internal in a Study Program are not returned by this endpoint, and columns marked as internal are removed from the downloaded dataset files.
 
 |Field|Type|Description|
 |-----|----|-----------|
